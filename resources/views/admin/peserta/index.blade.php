@@ -1,7 +1,14 @@
 @extends('layouts.dashboard')
 
 @section('title', 'Data Peserta Didik')
-@section('page-title', 'Dashboard')
+@section('page-title', 'Data Peserta Didik')
+@section('page-subtitle', 'Kelola data peserta didik dan akun akses sistem absensi.')
+
+@section('page-actions')
+    <a href="{{ route('admin.peserta.create') }}" class="primary-button">
+        + Tambah Peserta Didik
+    </a>
+@endsection
 
 @section('content')
 
@@ -288,17 +295,6 @@
     }
 </style>
 
-<div class="peserta-page-heading">
-    <div>
-        <h2>Data Peserta Didik</h2>
-        <p>Kelola data peserta didik dan akun akses sistem absensi.</p>
-    </div>
-
-    <a href="{{ route('admin.peserta.create') }}" class="primary-button">
-        + Tambah Peserta Didik
-    </a>
-</div>
-
 @if (session('success'))
     <div class="peserta-alert peserta-alert-success" role="status">
         {{ session('success') }}
@@ -451,8 +447,10 @@
             </tbody>
         </table>
 
-        <div id="pesertaNoResults" class="peserta-no-results">
-            Tidak ada peserta didik yang cocok dengan pencarian.
+        <div id="pesertaNoResults" class="search-empty-state" style="display: none;">
+            <div class="search-empty-icon">🔍</div>
+            <strong>Data Tidak Ditemukan</strong>
+            <p>Coba gunakan kata kunci lain untuk pencarian Anda.</p>
         </div>
     </div>
 

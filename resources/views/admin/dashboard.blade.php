@@ -2,6 +2,7 @@
 
 @section('title', 'Dashboard Admin')
 @section('page-title', 'Dashboard Admin')
+@section('page-subtitle', 'Ringkasan akses dan pengelolaan sistem Absensi Digital.')
 
 @section('content')
     {{-- Sambutan Admin --}}

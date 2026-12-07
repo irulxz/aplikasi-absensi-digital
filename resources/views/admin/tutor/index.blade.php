@@ -1,5 +1,15 @@
 @extends('layouts.dashboard')
 
+@section('title', 'Data Tutor')
+@section('page-title', 'Data Tutor')
+@section('page-subtitle', 'Kelola data tutor dan akun akses sistem absensi.')
+
+@section('page-actions')
+    <a href="{{ route('admin.tutor.create') }}" class="primary-button">
+        + Tambah Tutor
+    </a>
+@endsection
+
 @section('content')
 <style>
     .tutor-page {
@@ -199,17 +209,6 @@
 </style>
 
 <div class="tutor-page">
-    <div class="tutor-header">
-        <div>
-            <h1>Data Tutor</h1>
-            <p>Kelola data tutor dan akun akses sistem absensi.</p>
-        </div>
-
-        <a href="{{ route('admin.tutor.create') }}"
-           class="tutor-btn tutor-btn-primary">
-            <span>＋</span> Tambah Tutor
-        </a>
-    </div>
 
     @if (session('success'))
         <div class="tutor-alert tutor-alert-success">
@@ -319,9 +318,11 @@
             </table>
 
             <div id="tutorNoSearchResult"
-                 class="tutor-empty"
+                 class="search-empty-state"
                  style="display: none;">
-                Data yang kamu cari tidak ditemukan.
+                <div class="search-empty-icon">🔍</div>
+                <strong>Data Tidak Ditemukan</strong>
+                <p>Coba gunakan kata kunci lain untuk pencarian Anda.</p>
             </div>
         </div>
     </div>

@@ -2,6 +2,7 @@
 
 @section('title', 'Rekap Absensi')
 @section('page-title', 'Rekap Absensi')
+@section('page-subtitle', 'Pantau riwayat kehadiran peserta didik berdasarkan mata pelajaran dan program paket.')
 
 @section('content')
 
@@ -394,15 +395,6 @@
 
 <div class="rekap-page">
 
-    {{-- Pengantar --}}
-    <section class="rekap-intro">
-        <h2>Rekap Absensi Peserta Didik</h2>
-        <p>
-            Pantau riwayat kehadiran peserta didik berdasarkan mata
-            pelajaran dan program paket yang menjadi tanggung jawab Anda.
-        </p>
-    </section>
-
     @if (!$tutor)
 
         <section class="rekap-empty-card">
@@ -570,8 +562,10 @@
             @endforeach
         </div>
 
-        <div id="rekapTidakDitemukan" class="rekap-no-result">
-            Tidak ada rekap absensi yang cocok dengan pencarian.
+        <div id="rekapTidakDitemukan" class="search-empty-state" style="display: none;">
+            <div class="search-empty-icon">🔍</div>
+            <strong>Data Tidak Ditemukan</strong>
+            <p>Coba gunakan kata kunci lain untuk pencarian Anda.</p>
         </div>
 
     @endif

@@ -2,6 +2,13 @@
 
 @section('title', 'Kelas dan Jadwal')
 @section('page-title', 'Kelas dan Jadwal')
+@section('page-subtitle', 'Kelola jadwal kelas, mata pelajaran, tutor, program paket, dan waktu belajar.')
+
+@section('page-actions')
+    <a href="{{ route('admin.kelas.create') }}" class="primary-button">
+        + Tambah Jadwal
+    </a>
+@endsection
 
 @section('content')
 
@@ -250,18 +257,6 @@
     }
 </style>
 
-<div class="jadwal-toolbar">
-    <div>
-        <p class="jadwal-description">
-            Kelola jadwal kelas, mata pelajaran, tutor, dan waktu belajar.
-        </p>
-    </div>
-
-    <a href="{{ route('admin.kelas.create') }}" class="primary-button">
-        + Tambah Jadwal
-    </a>
-</div>
-
 @if (session('success'))
     <div class="jadwal-alert jadwal-success" role="status">
         {{ session('success') }}
@@ -311,15 +306,6 @@
                 aria-label="Cari mata pelajaran, tutor, atau hari"
                 autocomplete="off"
             >
-
-            <button
-                type="button"
-                id="resetJadwal"
-                class="jadwal-reset"
-                hidden
-            >
-                Reset
-            </button>
         </div>
     </div>
 
@@ -330,6 +316,7 @@
                     <th>No.</th>
                     <th>Mata Pelajaran</th>
                     <th>Tutor</th>
+                    <th>Program Paket</th>
                     <th>Hari</th>
                     <th>Jam Mulai</th>
                     <th>Jam Selesai</th>
@@ -351,6 +338,12 @@
                         <td>
                             <span class="jadwal-tutor">
                                 {{ $jadwal->tutor?->nama ?? '-' }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="jadwal-day">
+                                {{ $jadwal->program_paket ? 'Paket ' . $jadwal->program_paket : '-' }}
                             </span>
                         </td>
 
@@ -401,7 +394,7 @@
                     </tr>
                 @empty
                     <tr id="jadwalAwalKosong">
-                        <td colspan="7" class="jadwal-empty">
+                        <td colspan="8" class="jadwal-empty">
                             Belum ada jadwal yang terdaftar.
                             Silakan tambahkan jadwal baru.
                         </td>
@@ -409,8 +402,12 @@
                 @endforelse
 
                 <tr id="jadwalTidakDitemukan" hidden>
-                    <td colspan="7" class="jadwal-empty">
-                        Jadwal tidak ditemukan.
+                    <td colspan="8" style="padding: 0;">
+                        <div class="search-empty-state">
+                            <div class="search-empty-icon">🔍</div>
+                            <strong>Data Tidak Ditemukan</strong>
+                            <p>Coba gunakan kata kunci lain untuk pencarian Anda.</p>
+                        </div>
                     </td>
                 </tr>
             </tbody>
@@ -421,7 +418,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const input = document.getElementById('searchJadwal');
-    const reset = document.getElementById('resetJadwal');
     const tbody = document.getElementById('isiTabelJadwal');
     const jumlahJadwal = document.getElementById('jumlahJadwal');
     const pesanTidakDitemukan = document.getElementById(
@@ -429,7 +425,7 @@ document.addEventListener('DOMContentLoaded', function () {
     );
     const pesanAwalKosong = document.getElementById('jadwalAwalKosong');
 
-    if (!input || !reset || !tbody) {
+    if (!input || !tbody) {
         return;
     }
 
@@ -447,13 +443,12 @@ document.addEventListener('DOMContentLoaded', function () {
         barisJadwal.forEach(function (baris) {
             const kolom = baris.querySelectorAll('td');
 
-            // Kolom 1: mata pelajaran
-            // Kolom 2: tutor
-            // Kolom 3: hari
+            // Kolom 1: mata pelajaran, 2: tutor, 3: program paket, 4: hari
             const teksDicari = [
                 kolom[1]?.textContent ?? '',
                 kolom[2]?.textContent ?? '',
-                kolom[3]?.textContent ?? ''
+                kolom[3]?.textContent ?? '',
+                kolom[4]?.textContent ?? ''
             ]
                 .join(' ')
                 .trim()
@@ -483,20 +478,10 @@ document.addEventListener('DOMContentLoaded', function () {
         if (pesanAwalKosong) {
             pesanAwalKosong.hidden = kataKunci.length > 0;
         }
-
-        // Tombol reset hanya muncul saat pencarian terisi.
-        reset.hidden = kataKunci.length === 0;
     }
 
     // Filter berjalan langsung setiap kali pengguna mengetik.
     input.addEventListener('input', cariJadwal);
-
-    // Kembalikan seluruh jadwal.
-    reset.addEventListener('click', function () {
-        input.value = '';
-        cariJadwal();
-        input.focus();
-    });
 
     // Pastikan jumlah awal sesuai dengan baris yang ditampilkan.
     cariJadwal();

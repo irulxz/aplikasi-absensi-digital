@@ -1,29 +1,23 @@
 @extends('layouts.dashboard')
 
-@section('content')
-<div class="container-fluid px-3 px-md-4 py-4 jadwal-page">
+@section('title', 'Jadwal Belajar')
+@section('page-title', 'Jadwal Belajar')
+@section('page-subtitle', 'Lihat jadwal pembelajaran, waktu belajar, dan informasi tutor Anda.')
 
-    {{-- Header --}}
-    <div class="page-header d-flex flex-column flex-md-row
-                justify-content-between align-items-md-center gap-3 mb-4">
+@section('page-actions')
+    <div class="program-card">
+        <div class="program-icon">📚</div>
         <div>
-            <div class="page-eyebrow mb-2">ABSENSI DIGITAL / PESERTA DIDIK</div>
-            <h2 class="page-title mb-2">Jadwal Belajar</h2>
-            <p class="text-muted mb-0">
-                Lihat jadwal pembelajaran, waktu belajar, dan informasi tutor Anda.
-            </p>
-        </div>
-
-        <div class="program-card">
-            <div class="program-icon">📚</div>
-            <div>
-                <div class="small text-muted">Program Paket</div>
-                <div class="fw-bold text-dark">
-                    {{ $peserta->program_paket ?? '-' }}
-                </div>
+            <div style="font-size:11px; color:#64748b;">Program Paket</div>
+            <div style="font-weight:700; color:#17243b;">
+                {{ $peserta->program_paket ?? '-' }}
             </div>
         </div>
     </div>
+@endsection
+
+@section('content')
+<div class="container-fluid px-3 px-md-4 py-4 jadwal-page">
 
     {{-- Notifikasi --}}
     @if (session('success'))
@@ -88,22 +82,14 @@
                 </div>
 
                 @if ($jadwals->isNotEmpty())
-                    <div class="search-box">
-                        <span aria-hidden="true">🔎</span>
-                        <input
-                            type="search"
-                            id="searchJadwal"
-                            class="form-control"
-                            placeholder="Cari hari, pelajaran, tutor..."
-                            autocomplete="off"
-                            aria-label="Cari jadwal belajar"
-                        >
-                        <button type="button" id="resetSearch"
-                                class="btn-reset" aria-label="Hapus pencarian"
-                                title="Hapus pencarian">
-                            ✕
-                        </button>
-                    </div>
+                    <input
+                        type="search"
+                        id="searchJadwal"
+                        class="peserta-search-input"
+                        placeholder="Cari hari, pelajaran, tutor..."
+                        autocomplete="off"
+                        aria-label="Cari jadwal belajar"
+                    >
                 @endif
             </div>
         </div>
@@ -181,16 +167,10 @@
                 </div>
 
                 {{-- Muncul hanya jika pencarian tidak menemukan hasil --}}
-                <div id="emptySearch" class="empty-search" hidden>
-                    <div class="empty-search-icon">🔍</div>
-                    <h6 class="fw-bold mt-3 mb-1">Jadwal tidak ditemukan</h6>
-                    <p class="text-muted small mb-3">
-                        Coba kata kunci lain atau hapus pencarian.
-                    </p>
-                    <button type="button" id="resetEmptySearch"
-                            class="btn btn-outline-primary btn-sm">
-                        Tampilkan semua jadwal
-                    </button>
+                <div id="emptySearch" class="search-empty-state" hidden>
+                    <div class="search-empty-icon">🔍</div>
+                    <strong>Data Tidak Ditemukan</strong>
+                    <p>Coba gunakan kata kunci lain untuk pencarian Anda.</p>
                 </div>
 
                 {{-- Footer --}}

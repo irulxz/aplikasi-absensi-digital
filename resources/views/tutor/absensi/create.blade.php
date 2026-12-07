@@ -1,7 +1,8 @@
 @extends('layouts.dashboard')
 
 @section('title', 'Form Input Absensi')
-@section('page-title', 'Input Absensi')
+@section('page-title', 'Input Absensi Peserta Didik')
+@section('page-subtitle', 'Catat atau perbarui status kehadiran peserta didik sesuai jadwal yang berlangsung.')
 
 @section('content')
 

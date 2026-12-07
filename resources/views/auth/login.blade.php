@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -12,98 +11,147 @@
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            color: #0f172a;
         }
 
         .login-card {
             width: 100%;
-            max-width: 400px;
+            max-width: 410px;
             padding: 32px;
-            background: white;
-            border-radius: 14px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+        }
+
+        .login-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .login-brand-mark {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 14px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 8px 18px rgba(79, 70, 229, 0.32);
+        }
+
+        .login-brand-mark svg {
+            width: 24px;
+            height: 24px;
+            display: block;
         }
 
         h1 {
-            margin: 0 0 8px;
-            text-align: center;
-            color: #1e293b;
-            font-size: 26px;
+            margin: 0 0 6px;
+            color: #0f172a;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
         }
 
         .subtitle {
-            margin: 0 0 26px;
-            text-align: center;
+            margin: 0;
             color: #64748b;
-            font-size: 14px;
+            font-size: 13.5px;
         }
 
         label {
             display: block;
             margin-bottom: 7px;
-            font-size: 14px;
-            font-weight: bold;
+            font-size: 12.5px;
+            font-weight: 700;
             color: #334155;
         }
 
         input {
             width: 100%;
-            padding: 12px;
-            margin-bottom: 18px;
+            height: 42px;
+            padding: 0 13px;
+            margin-bottom: 16px;
             border: 1px solid #cbd5e1;
-            border-radius: 7px;
-            font-size: 15px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: #0f172a;
+            background: #ffffff;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
         }
 
         input:focus {
-            outline: 2px solid #93c5fd;
-            border-color: #2563eb;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
         }
 
         button {
             width: 100%;
-            padding: 12px;
+            height: 44px;
+            margin-top: 4px;
             border: none;
-            border-radius: 7px;
-            background: #2563eb;
-            color: white;
-            font-size: 16px;
+            border-radius: 9px;
+            background: #4f46e5;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
             cursor: pointer;
+            transition: background .2s, box-shadow .2s;
         }
 
         button:hover {
-            background: #1d4ed8;
+            background: #4338ca;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
         }
 
         .error {
             margin-bottom: 16px;
-            padding: 10px;
-            background: #fee2e2;
+            padding: 11px 13px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
             color: #b91c1c;
-            border-radius: 7px;
-            font-size: 14px;
+            border-radius: 9px;
+            font-size: 13px;
         }
 
         .success {
             margin-bottom: 16px;
-            padding: 10px;
-            background: #dcfce7;
-            color: #166534;
-            border-radius: 7px;
-            font-size: 14px;
+            padding: 11px 13px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #047857;
+            border-radius: 9px;
+            font-size: 13px;
         }
     </style>
 </head>
 <body>
     <div class="login-card">
-        <h1>Absensi Digital</h1>
-        <p class="subtitle">Silakan login ke akun Anda</p>
+        <div class="login-brand">
+            <div class="login-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+            </div>
+            <h1>Absensi Digital</h1>
+            <p class="subtitle">Silakan login ke akun Anda</p>
+        </div>
 
         @if (session('success'))
             <div class="success">

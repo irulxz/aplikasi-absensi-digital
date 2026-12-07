@@ -2,6 +2,7 @@
 
 @section('title', 'Jadwal Mengajar')
 @section('page-title', 'Jadwal Mengajar')
+@section('page-subtitle', 'Lihat jadwal pembelajaran yang menjadi tanggung jawab Anda.')
 
 @section('content')
 
@@ -263,15 +264,6 @@
 
 <div class="jadwal-page">
 
-    {{-- Bagian pengantar --}}
-    <section class="jadwal-intro">
-        <h2>Jadwal Mengajar Saya</h2>
-        <p>
-            Lihat jadwal pembelajaran yang menjadi tanggung jawab Anda.
-            Gunakan kolom pencarian untuk menemukan jadwal dengan cepat.
-        </p>
-    </section>
-
     {{-- Data tutor belum ditemukan --}}
     @if (!$tutor)
 
@@ -337,11 +329,12 @@
                 </div>
 
                 <input
-                    type="text"
+                    type="search"
                     id="cariJadwalTutor"
                     class="jadwal-search"
                     placeholder="Cari hari, mapel, atau tingkat..."
                     aria-label="Cari jadwal mengajar"
+                    autocomplete="off"
                 >
             </div>
 
@@ -404,8 +397,10 @@
                 </table>
             </div>
 
-            <div id="jadwalTutorTidakDitemukan" class="jadwal-no-result">
-                Jadwal yang cocok dengan pencarian tidak ditemukan.
+            <div id="jadwalTutorTidakDitemukan" class="search-empty-state" style="display: none;">
+                <div class="search-empty-icon">🔍</div>
+                <strong>Data Tidak Ditemukan</strong>
+                <p>Coba gunakan kata kunci lain untuk pencarian Anda.</p>
             </div>
 
         </section>

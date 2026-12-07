@@ -2,31 +2,22 @@
 
 @section('title', 'Riwayat Absensi')
 @section('page-title', 'Riwayat Absensi')
+@section('page-subtitle', 'Pantau catatan kehadiran dan riwayat pembelajaran Anda.')
 
-@section('content')
-<div class="container-fluid px-3 px-md-4 py-4 riwayat-page">
-
-    {{-- Header --}}
-    <div class="d-flex flex-column flex-md-row
-                justify-content-between align-items-md-center gap-3 mb-4">
+@section('page-actions')
+    <div class="history-info">
+        <div class="history-icon">📋</div>
         <div>
-            <div class="page-eyebrow mb-2">ABSENSI DIGITAL / PESERTA DIDIK</div>
-            <h2 class="page-title mb-2">Riwayat Absensi</h2>
-            <p class="text-muted mb-0">
-                Pantau catatan kehadiran dan riwayat pembelajaran Anda.
-            </p>
-        </div>
-
-        <div class="history-info">
-            <div class="history-icon">📋</div>
-            <div>
-                <div class="small text-muted">Total Catatan</div>
-                <div class="fw-bold text-dark">
-                    {{ $absensis->total() }} absensi
-                </div>
+            <div style="font-size:11px; color:#64748b;">Total Catatan</div>
+            <div style="font-weight:700; color:#17243b;">
+                {{ $absensis->total() }} absensi
             </div>
         </div>
     </div>
+@endsection
+
+@section('content')
+<div class="container-fluid px-3 px-md-4 py-4 riwayat-page">
 
     {{-- Ringkasan --}}
     @php
@@ -98,18 +89,14 @@
                 </div>
 
                 @if ($absensis->isNotEmpty())
-                    <div class="search-box">
-                        <span aria-hidden="true">🔎</span>
-                        <input type="search" id="searchRiwayat"
-                               class="form-control"
-                               placeholder="Cari pelajaran, tutor, status..."
-                               autocomplete="off"
-                               aria-label="Cari riwayat absensi">
-                        <button type="button" id="resetRiwayat"
-                                class="btn-reset"
-                                aria-label="Hapus pencarian"
-                                title="Hapus pencarian">✕</button>
-                    </div>
+                    <input
+                        type="search"
+                        id="searchRiwayat"
+                        class="peserta-search-input"
+                        placeholder="Cari pelajaran, tutor, status..."
+                        autocomplete="off"
+                        aria-label="Cari riwayat absensi"
+                    >
                 @endif
             </div>
         </div>
@@ -201,16 +188,10 @@
                 </div>
 
                 {{-- Hasil pencarian kosong --}}
-                <div id="emptyRiwayat" class="empty-state" hidden>
-                    <div class="empty-icon">🔍</div>
-                    <h5 class="fw-bold mt-3">Riwayat Tidak Ditemukan</h5>
-                    <p class="text-muted mb-3">
-                        Coba kata kunci lain atau hapus pencarian.
-                    </p>
-                    <button type="button" id="resetEmptyRiwayat"
-                            class="btn btn-outline-primary btn-sm">
-                        Tampilkan Semua Riwayat
-                    </button>
+                <div id="emptyRiwayat" class="search-empty-state" hidden>
+                    <div class="search-empty-icon">🔍</div>
+                    <strong>Data Tidak Ditemukan</strong>
+                    <p>Coba gunakan kata kunci lain untuk pencarian Anda.</p>
                 </div>
 
                 {{-- Footer dan pagination --}}

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Absensi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class AbsensiController extends Controller
 {
@@ -81,7 +82,7 @@ class AbsensiController extends Controller
             ],
             'status' => [
                 'nullable',
-                'in:Hadir,Terlambat,Izin,Sakit,Alpa,Tidak Hadir',
+                Rule::in(Absensi::ALL_STATUSES),
             ],
         ]);
 

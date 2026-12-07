@@ -1,7 +1,14 @@
- @extends('layouts.dashboard')
+@extends('layouts.dashboard')
 
-@section('title', 'Management Pengguna')
-@section('page-title', 'Management Pengguna')
+@section('title', 'Manajemen Pengguna')
+@section('page-title', 'Manajemen Pengguna')
+@section('page-subtitle', 'Kelola akun admin, tutor, dan peserta didik yang terdaftar dalam sistem Absensi Digital.')
+
+@section('page-actions')
+    <a href="{{ route('admin.users.create') }}" class="primary-button">
+        + Tambah Pengguna
+    </a>
+@endsection
 
 @section('content')
 
@@ -212,19 +219,6 @@
     }
 </style>
 
-<div class="users-toolbar">
-    <div>
-        <p class="users-description">
-            Kelola akun admin, tutor, dan peserta didik yang terdaftar
-            dalam sistem Absensi Digital.
-        </p>
-    </div>
-
-    <a href="{{ route('admin.users.create') }}" class="primary-button">
-        + Tambah Pengguna
-    </a>
-</div>
-
 @if (session('success'))
     <div class="users-alert users-alert-success" role="status">
         {{ session('success') }}
@@ -251,6 +245,15 @@
             <h2>Daftar Pengguna</h2>
             <p>Informasi akun dan pengaturan pengguna sistem.</p>
         </div>
+
+        <input
+            type="search"
+            id="userSearch"
+            class="users-search"
+            placeholder="Cari nama, email, atau role..."
+            aria-label="Cari pengguna"
+            autocomplete="off"
+        >
     </div>
 
     <div class="table-responsive">
@@ -342,9 +345,51 @@
                         </td>
                     </tr>
                 @endforelse
+
+                <tr id="userTidakDitemukan" hidden>
+                    <td colspan="6" style="padding: 0;">
+                        <div class="search-empty-state">
+                            <div class="search-empty-icon">🔍</div>
+                            <strong>Data Tidak Ditemukan</strong>
+                            <p>Coba gunakan kata kunci lain untuk pencarian Anda.</p>
+                        </div>
+                    </td>
+                </tr>
             </tbody>
         </table>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const input = document.getElementById('userSearch');
+    const tbody = document.querySelector('.users-table-card tbody');
+    const emptyRow = document.getElementById('userTidakDitemukan');
+
+    if (!input || !tbody) {
+        return;
+    }
+
+    const rows = Array.from(tbody.querySelectorAll('tr')).filter(
+        (row) => !row.querySelector('.users-empty') && row.id !== 'userTidakDitemukan'
+    );
+
+    input.addEventListener('input', function () {
+        const keyword = input.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        rows.forEach((row) => {
+            const text = row.textContent.toLowerCase();
+            const match = keyword === '' || text.includes(keyword);
+            row.hidden = !match;
+            if (match) visibleCount++;
+        });
+
+        if (emptyRow) {
+            emptyRow.hidden = !(keyword !== '' && visibleCount === 0);
+        }
+    });
+});
+</script>
 
 @endsection

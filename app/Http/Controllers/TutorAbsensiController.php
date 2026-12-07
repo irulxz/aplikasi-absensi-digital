@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class TutorAbsensiController extends Controller
 {
@@ -147,7 +148,7 @@ class TutorAbsensiController extends Controller
 
         $validated = $request->validate([
             'absensi' => ['required', 'array', 'min:1'],
-            'absensi.*' => ['required', 'in:Hadir,Izin,Sakit,Alpa'],
+            'absensi.*' => ['required', Rule::in(Absensi::TUTOR_INPUT_STATUSES)],
         ], [
             'absensi.required' => 'Silakan isi absensi peserta didik.',
             'absensi.*.in' => 'Status absensi yang dipilih tidak valid.',

@@ -2,6 +2,7 @@
 
 @section('title', 'Input Absensi')
 @section('page-title', 'Input Absensi')
+@section('page-subtitle', 'Pilih jadwal mengajar yang sedang berlangsung untuk mencatat kehadiran peserta didik.')
 
 @section('content')
 
@@ -302,16 +303,6 @@
 
 <div class="absensi-page">
 
-    {{-- Pengantar --}}
-    <section class="absensi-intro">
-        <h2>Input Absensi Peserta Didik</h2>
-        <p>
-            Pilih jadwal mengajar untuk melihat peserta didik
-            yang perlu diabsenkan. Input absensi tersedia sesuai
-            status jam pelajaran yang ditentukan oleh sistem.
-        </p>
-    </section>
-
     {{-- Tutor tidak ditemukan --}}
     @if (!$tutor)
 
@@ -376,11 +367,12 @@
                 </div>
 
                 <input
-                    type="text"
+                    type="search"
                     id="cariJadwalAbsensi"
                     class="absensi-search"
                     placeholder="Cari hari, mapel, atau tingkat..."
                     aria-label="Cari jadwal absensi"
+                    autocomplete="off"
                 >
             </div>
 
@@ -472,8 +464,10 @@
                 </table>
             </div>
 
-            <div id="absensiTidakDitemukan" class="absensi-no-result">
-                Jadwal yang cocok dengan pencarian tidak ditemukan.
+            <div id="absensiTidakDitemukan" class="search-empty-state" style="display: none;">
+                <div class="search-empty-icon">🔍</div>
+                <strong>Data Tidak Ditemukan</strong>
+                <p>Coba gunakan kata kunci lain untuk pencarian Anda.</p>
             </div>
 
         </section>

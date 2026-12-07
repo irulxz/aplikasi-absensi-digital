@@ -52,36 +52,13 @@ class JadwalController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'mata_pelajaran_id' => [
-                'required',
-                'exists:mata_pelajarans,id',
-            ],
-            'tutor_id' => [
-                'required',
-                'exists:tutors,id',
-            ],
-            'hari' => [
-                'required',
-                Rule::in([
-                    'Senin',
-                    'Selasa',
-                    'Rabu',
-                    'Kamis',
-                    'Jumat',
-                    'Sabtu',
-                    'Minggu',
-                ]),
-            ],
-            'jam_mulai' => ['required', 'date_format:H:i'],
-            'jam_selesai' => [
-                'required',
-                'date_format:H:i',
-                'after:jam_mulai',
-            ],
-        ]);
+        $validated = $this->validateJadwal($request);
 
-        Jadwal::create($validated);
+        $jadwal = new Jadwal($validated);
+        if (array_key_exists('program_paket', $validated)) {
+            $jadwal->program_paket = $validated['program_paket'];
+        }
+        $jadwal->save();
 
         return redirect()
             ->route('admin.kelas.index')
@@ -102,7 +79,22 @@ class JadwalController extends Controller
 
     public function update(Request $request, Jadwal $jadwal)
     {
-        $validated = $request->validate([
+        $validated = $this->validateJadwal($request);
+
+        $jadwal->fill($validated);
+        if (array_key_exists('program_paket', $validated)) {
+            $jadwal->program_paket = $validated['program_paket'];
+        }
+        $jadwal->save();
+
+        return redirect()
+            ->route('admin.kelas.index')
+            ->with('success', 'Jadwal berhasil diperbarui.');
+    }
+
+    private function validateJadwal(Request $request): array
+    {
+        return $request->validate([
             'mata_pelajaran_id' => [
                 'required',
                 'exists:mata_pelajarans,id',
@@ -110,6 +102,10 @@ class JadwalController extends Controller
             'tutor_id' => [
                 'required',
                 'exists:tutors,id',
+            ],
+            'program_paket' => [
+                'required',
+                Rule::in(['A', 'B', 'C']),
             ],
             'hari' => [
                 'required',
@@ -130,12 +126,6 @@ class JadwalController extends Controller
                 'after:jam_mulai',
             ],
         ]);
-
-        $jadwal->update($validated);
-
-        return redirect()
-            ->route('admin.kelas.index')
-            ->with('success', 'Jadwal berhasil diperbarui.');
     }
 
     public function destroy(Jadwal $jadwal)

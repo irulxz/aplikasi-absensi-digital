@@ -1,6 +1,14 @@
 @extends('layouts.dashboard')
 
 @section('title', 'Rekap Absensi')
+@section('page-title', 'Rekap Absensi')
+@section('page-subtitle', 'Ringkasan kehadiran setiap peserta didik berdasarkan periode yang dipilih.')
+
+@section('page-actions')
+    <a href="{{ route('admin.rekap.export', request()->query()) }}" class="primary-button">
+        Ekspor ke Excel
+    </a>
+@endsection
 
 @section('content')
 <style>
@@ -390,14 +398,6 @@
 </style>
 
 <div class="rekap-page">
-    <div class="page-heading">
-        <div class="eyebrow">Admin / Laporan Kehadiran</div>
-        <h1>Rekap Absensi</h1>
-        <p>
-            Ringkasan kehadiran setiap peserta didik berdasarkan periode
-            yang dipilih.
-        </p>
-    </div>
 
     {{-- Ringkasan seluruh catatan sesuai periode dan pencarian --}}
     <div class="summary-grid">
@@ -577,11 +577,11 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="10">
-                                <div class="empty-state">
-                                    <strong>Belum ada data rekap</strong>
-                                    Coba ubah nama peserta didik atau
-                                    rentang tanggal laporan.
+                            <td colspan="10" style="padding: 0;">
+                                <div class="search-empty-state">
+                                    <div class="search-empty-icon">🔍</div>
+                                    <strong>Data Tidak Ditemukan</strong>
+                                    <p>Coba gunakan kata kunci lain untuk pencarian Anda.</p>
                                 </div>
                             </td>
                         </tr>

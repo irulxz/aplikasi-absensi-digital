@@ -1,7 +1,8 @@
 @extends('layouts.dashboard')
 
 @section('title', 'Dashboard Peserta Didik')
-@section('page-title', 'Dashboard')
+@section('page-title', 'Dashboard Peserta Didik')
+@section('page-subtitle', 'Ringkasan jadwal belajar, absensi hari ini, dan riwayat kehadiran Anda.')
 
 @section('content')
 
@@ -18,9 +19,9 @@
         padding: 30px;
         margin-bottom: 25px;
         border-radius: 18px;
-        background: linear-gradient(120deg, #2457d6, #4789f5);
+        background: linear-gradient(125deg, #1e1b4b 0%, #312e81 48%, #4f46e5 100%);
         color: white;
-        box-shadow: 0 8px 24px rgba(37, 87, 214, .15);
+        box-shadow: 0 8px 24px rgba(49, 46, 129, .18);
     }
 
     .student-dashboard .welcome-card::after {

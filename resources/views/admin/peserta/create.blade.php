@@ -2,20 +2,14 @@
 
 @section('title', 'Tambah Peserta Didik')
 @section('page-title', 'Tambah Peserta Didik')
+@section('page-subtitle', 'Pilih akun peserta yang sudah dibuat melalui Manajemen Pengguna, lalu lengkapi informasinya.')
 
 @section('content')
-<div class="content-card" style="max-width:800px; margin:0 auto;">
-
-    <h3>Formulir Peserta Didik</h3>
-    <p style="color:#64748b; margin-bottom:24px;">
-        Pilih akun peserta yang sudah dibuat melalui Manajemen Pengguna,
-        kemudian lengkapi informasi peserta didik.
-    </p>
-
+<div class="admin-form-page">
     @if ($errors->any())
-        <div style="padding:14px; margin-bottom:20px; background:#fee2e2; color:#991b1b; border-radius:9px;">
+        <div class="admin-form-alert" role="alert">
             <strong>Periksa kembali isian berikut:</strong>
-            <ul style="margin:8px 0 0; padding-left:20px;">
+            <ul>
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
@@ -23,162 +17,139 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.peserta.store') }}" method="POST">
-        @csrf
+    <div class="admin-form-card">
+        <form action="{{ route('admin.peserta.store') }}" method="POST">
+            @csrf
 
-        <h3 style="margin-bottom:6px;">Akun Peserta Didik</h3>
-        <p style="color:#64748b; font-size:13px; margin-bottom:18px;">
-            Hanya akun ber-role Peserta Didik yang belum memiliki data peserta
-            yang ditampilkan.
-        </p>
+            <div class="admin-form-section">
+                <h3>Akun &amp; Informasi Peserta Didik</h3>
+                <p>Hanya akun ber-role Peserta Didik yang belum memiliki data peserta yang ditampilkan.</p>
+            </div>
 
-        {{-- Pilih akun yang sudah ada --}}
-        <div style="margin-bottom:22px;">
-            <label for="user_id" style="display:block; margin-bottom:8px; font-weight:700;">
-                Pilih Akun Peserta Didik <span style="color:#dc2626;">*</span>
-            </label>
+            <div class="admin-form-grid">
+                <div class="admin-form-group">
+                    <label for="user_id">
+                        Pilih Akun Peserta Didik <span style="color:#dc2626">*</span>
+                    </label>
 
-            <select
-                id="user_id"
-                name="user_id"
-                required
-                {{ $users->isEmpty() ? 'disabled' : '' }}
-                style="width:100%; box-sizing:border-box; padding:12px; border:1px solid #dbe2ea; border-radius:8px; background:#fff;"
-            >
-                <option value="">-- Pilih akun peserta --</option>
-
-                @foreach ($users as $user)
-                    <option
-                        value="{{ $user->id }}"
-                        {{ old('user_id') == $user->id ? 'selected' : '' }}
+                    <select
+                        id="user_id"
+                        name="user_id"
+                        class="{{ $errors->has('user_id') ? 'is-invalid' : '' }}"
+                        required
+                        {{ $users->isEmpty() ? 'disabled' : '' }}
                     >
-                        {{ $user->nama }} — {{ $user->email }}
-                    </option>
-                @endforeach
-            </select>
+                        <option value="">-- Pilih akun peserta --</option>
 
-            @error('user_id')
-                <small style="display:block; margin-top:6px; color:#dc2626;">
-                    {{ $message }}
-                </small>
-            @enderror
+                        @foreach ($users as $user)
+                            <option
+                                value="{{ $user->id }}"
+                                {{ old('user_id') == $user->id ? 'selected' : '' }}
+                            >
+                                {{ $user->nama }} — {{ $user->email }}
+                            </option>
+                        @endforeach
+                    </select>
 
-            @if ($users->isEmpty())
-                <small style="display:block; margin-top:8px; color:#64748b;">
-                    Belum ada akun peserta yang tersedia. Buat akun dengan role
-                    Peserta Didik melalui menu Manajemen Pengguna terlebih dahulu.
-                </small>
-            @endif
-        </div>
+                    @error('user_id')
+                        <span class="admin-field-error">{{ $message }}</span>
+                    @enderror
 
-        <hr style="border:0; border-top:1px solid #e8edf4; margin:25px 0;">
+                    @if ($users->isEmpty())
+                        <span class="admin-form-hint">
+                            Belum ada akun peserta yang tersedia. Buat akun dengan role Peserta Didik
+                            melalui menu Manajemen Pengguna terlebih dahulu.
+                        </span>
+                    @endif
+                </div>
 
-        <h3 style="margin-bottom:6px;">Informasi Peserta Didik</h3>
-        <p style="color:#64748b; font-size:13px; margin-bottom:18px;">
-            Lengkapi identitas peserta yang dipilih.
-        </p>
+                <div class="admin-form-group">
+                    <label for="nis">
+                        NIS <span style="color:#dc2626">*</span>
+                    </label>
 
-        {{-- NIS --}}
-        <div style="margin-bottom:18px;">
-            <label for="nis" style="display:block; margin-bottom:8px; font-weight:700;">
-                NIS <span style="color:#dc2626;">*</span>
-            </label>
+                    <input
+                        type="text"
+                        id="nis"
+                        name="nis"
+                        value="{{ old('nis') }}"
+                        class="{{ $errors->has('nis') ? 'is-invalid' : '' }}"
+                        required
+                        maxlength="255"
+                        placeholder="Masukkan NIS"
+                    >
 
-            <input
-                type="text"
-                id="nis"
-                name="nis"
-                value="{{ old('nis') }}"
-                required
-                maxlength="255"
-                placeholder="Masukkan NIS"
-                style="width:100%; box-sizing:border-box; padding:12px; border:1px solid #dbe2ea; border-radius:8px;"
-            >
+                    @error('nis')
+                        <span class="admin-field-error">{{ $message }}</span>
+                    @enderror
+                </div>
 
-            @error('nis')
-                <small style="display:block; margin-top:6px; color:#dc2626;">
-                    {{ $message }}
-                </small>
-            @enderror
-        </div>
+                <div class="admin-form-group">
+                    <label for="program_paket">
+                        Program Paket <span style="color:#dc2626">*</span>
+                    </label>
 
-        {{-- Alamat --}}
-        <div style="margin-bottom:18px;">
-            <label for="alamat" style="display:block; margin-bottom:8px; font-weight:700;">
-                Alamat <span style="color:#dc2626;">*</span>
-            </label>
+                    <select
+                        id="program_paket"
+                        name="program_paket"
+                        class="{{ $errors->has('program_paket') ? 'is-invalid' : '' }}"
+                        required
+                    >
+                        <option value="">-- Pilih Program Paket --</option>
+                        <option value="A" {{ old('program_paket') == 'A' ? 'selected' : '' }}>
+                            Paket A (Setara SD)
+                        </option>
+                        <option value="B" {{ old('program_paket') == 'B' ? 'selected' : '' }}>
+                            Paket B (Setara SMP)
+                        </option>
+                        <option value="C" {{ old('program_paket') == 'C' ? 'selected' : '' }}>
+                            Paket C (Setara SMA)
+                        </option>
+                    </select>
 
-            <textarea
-                id="alamat"
-                name="alamat"
-                rows="3"
-                required
-                placeholder="Masukkan alamat peserta didik"
-                style="width:100%; box-sizing:border-box; padding:12px; border:1px solid #dbe2ea; border-radius:8px;"
-            >{{ old('alamat') }}</textarea>
+                    <span class="admin-form-hint">
+                        Pilih program kesetaraan yang diikuti peserta didik.
+                    </span>
 
-            @error('alamat')
-                <small style="display:block; margin-top:6px; color:#dc2626;">
-                    {{ $message }}
-                </small>
-            @enderror
-        </div>
+                    @error('program_paket')
+                        <span class="admin-field-error">{{ $message }}</span>
+                    @enderror
+                </div>
 
-        {{-- Program Paket --}}
-        <div style="margin-bottom:25px;">
-            <label for="program_paket" style="display:block; margin-bottom:8px; font-weight:700;">
-                Program Paket <span style="color:#dc2626;">*</span>
-            </label>
+                <div class="admin-form-group">
+                    <label for="alamat">
+                        Alamat <span style="color:#dc2626">*</span>
+                    </label>
 
-            <select
-                id="program_paket"
-                name="program_paket"
-                required
-                style="width:100%; box-sizing:border-box; padding:12px; border:1px solid #dbe2ea; border-radius:8px; background:#fff;"
-            >
-                <option value="">-- Pilih Program Paket --</option>
+                    <textarea
+                        id="alamat"
+                        name="alamat"
+                        rows="2"
+                        class="{{ $errors->has('alamat') ? 'is-invalid' : '' }}"
+                        required
+                        placeholder="Masukkan alamat peserta didik"
+                    >{{ old('alamat') }}</textarea>
 
-                <option value="A" {{ old('program_paket') == 'A' ? 'selected' : '' }}>
-                    Paket A (Setara SD)
-                </option>
+                    @error('alamat')
+                        <span class="admin-field-error">{{ $message }}</span>
+                    @enderror
+                </div>
+            </div>
 
-                <option value="B" {{ old('program_paket') == 'B' ? 'selected' : '' }}>
-                    Paket B (Setara SMP)
-                </option>
+            <div class="admin-form-footer">
+                <button
+                    type="submit"
+                    class="admin-btn admin-btn-primary"
+                    {{ $users->isEmpty() ? 'disabled' : '' }}
+                >
+                    Simpan Peserta Didik
+                </button>
 
-                <option value="C" {{ old('program_paket') == 'C' ? 'selected' : '' }}>
-                    Paket C (Setara SMA)
-                </option>
-            </select>
-
-            @error('program_paket')
-                <small style="display:block; margin-top:6px; color:#dc2626;">
-                    {{ $message }}
-                </small>
-            @enderror
-
-            <small style="display:block; margin-top:7px; color:#64748b;">
-                Pilih program kesetaraan yang diikuti peserta didik.
-            </small>
-        </div>
-
-        {{-- Tombol --}}
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button
-                type="submit"
-                class="primary-button"
-                {{ $users->isEmpty() ? 'disabled' : '' }}
-            >
-                Simpan Peserta Didik
-            </button>
-
-            <a
-                href="{{ route('admin.peserta.index') }}"
-                class="secondary-button"
-            >
-                Batal
-            </a>
-        </div>
-    </form>
+                <a href="{{ route('admin.peserta.index') }}" class="admin-btn admin-btn-secondary">
+                    Kembali
+                </a>
+            </div>
+        </form>
+    </div>
 </div>
 @endsection

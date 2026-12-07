@@ -64,16 +64,6 @@ Route::get('/tutor/dashboard', [
 
 /*
 |--------------------------------------------------------------------------
-| Dashboard Peserta Didik
-|--------------------------------------------------------------------------
-*/
-
-Route::get('/peserta/dashboard', function () {
-    return view('peserta.dashboard');
-})->middleware('role:peserta_didik')->name('peserta.dashboard');
-
-/*
-|--------------------------------------------------------------------------
 | Menu Admin
 |--------------------------------------------------------------------------
 */
@@ -234,12 +224,6 @@ Route::middleware('role:peserta_didik')
             PesertaRiwayatAbsensiController::class,
             'index'
         ])->name('peserta.riwayat.index');
-
-        // Profil peserta didik
-        Route::view('/profil', 'peserta.menu-placeholder', [
-            'judul' => 'Profil Saya',
-            'deskripsi' => 'Informasi akun dan data diri peserta didik.',
-        ])->name('peserta.profil.index');
 
         // Dashboard peserta didik
         Route::get('/dashboard', [

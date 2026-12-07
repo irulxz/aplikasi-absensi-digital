@@ -1,177 +1,127 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Pengguna</title>
+@extends('layouts.dashboard')
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            margin: 0;
-            color: #1e293b;
-        }
+@section('title', 'Tambah Pengguna')
+@section('page-title', 'Tambah Pengguna')
+@section('page-subtitle', 'Buat akun baru untuk admin, tutor, atau peserta didik.')
 
-        header {
-            background: #1d4ed8;
-            color: white;
-            padding: 24px 32px;
-        }
+@section('content')
+<div class="admin-form-page">
+    @if ($errors->any())
+        <div class="admin-form-alert" role="alert">
+            <strong>Periksa kembali input kamu:</strong>
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-        main {
-            max-width: 700px;
-            margin: 32px auto;
-            padding: 0 20px;
-        }
+    <div class="admin-form-card">
+        <div class="admin-form-section">
+            <h3>Formulir Pengguna Baru</h3>
+            <p>Lengkapi identitas akun, role akses, dan password login.</p>
+        </div>
 
-        .card {
-            background: white;
-            padding: 28px;
-            border-radius: 12px;
-        }
+        <form action="{{ route('admin.users.store') }}" method="POST">
+            @csrf
 
-        label {
-            display: block;
-            margin: 16px 0 8px;
-            font-weight: bold;
-        }
-
-        input, select {
-            box-sizing: border-box;
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-        }
-
-        button, .back {
-            display: inline-block;
-            margin-top: 22px;
-            padding: 11px 16px;
-            border: none;
-            border-radius: 6px;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .back {
-            background: #64748b;
-            margin-left: 8px;
-        }
-
-        .error {
-            color: #dc2626;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        .alert {
-            background: #fee2e2;
-            color: #991b1b;
-            padding: 12px;
-            border-radius: 6px;
-        }
-    </style>
-</head>
-<body>
-    <header>
-        <h2>Tambah Pengguna</h2>
-    </header>
-
-    <main>
-        <div class="card">
-            <h2>Formulir Pengguna Baru</h2>
-
-            @if ($errors->any())
-                <div class="alert">
-                    <strong>Periksa kembali input kamu:</strong>
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
+            <div class="admin-form-grid">
+                <div class="admin-form-group">
+                    <label for="nama">Nama</label>
+                    <input
+                        type="text"
+                        id="nama"
+                        name="nama"
+                        value="{{ old('nama') }}"
+                        class="{{ $errors->has('nama') ? 'is-invalid' : '' }}"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
+                    @error('nama')
+                        <span class="admin-field-error">{{ $message }}</span>
+                    @enderror
                 </div>
-            @endif
 
-            <form action="{{ route('admin.users.store') }}" method="POST">
-                @csrf
+                <div class="admin-form-group">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        class="{{ $errors->has('email') ? 'is-invalid' : '' }}"
+                        placeholder="contoh@email.com"
+                        required
+                    >
+                    @error('email')
+                        <span class="admin-field-error">{{ $message }}</span>
+                    @enderror
+                </div>
 
-                <label for="nama">Nama</label>
-                <input
-                    type="text"
-                    id="nama"
-                    name="nama"
-                    value="{{ old('nama') }}"
-                    required
-                >
+                <div class="admin-form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="{{ $errors->has('password') ? 'is-invalid' : '' }}"
+                        placeholder="Minimal 8 karakter"
+                        minlength="8"
+                        required
+                    >
+                    @error('password')
+                        <span class="admin-field-error">{{ $message }}</span>
+                    @enderror
+                </div>
 
-                @error('nama')
-                    <div class="error">{{ $message }}</div>
-                @enderror
+                <div class="admin-form-group">
+                    <label for="password_confirmation">Konfirmasi Password</label>
+                    <input
+                        type="password"
+                        id="password_confirmation"
+                        name="password_confirmation"
+                        placeholder="Ulangi password"
+                        minlength="8"
+                        required
+                    >
+                </div>
 
-                <label for="email">Email</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value="{{ old('email') }}"
-                    required
-                >
+                <div class="admin-form-group full-width">
+                    <label for="role">Role</label>
+                    <select
+                        id="role"
+                        name="role"
+                        class="{{ $errors->has('role') ? 'is-invalid' : '' }}"
+                        required
+                    >
+                        <option value="">-- Pilih Role --</option>
+                        <option value="admin" @selected(old('role') === 'admin')>
+                            Admin
+                        </option>
+                        <option value="tutor" @selected(old('role') === 'tutor')>
+                            Tutor
+                        </option>
+                        <option value="peserta_didik" @selected(old('role') === 'peserta_didik')>
+                            Peserta Didik
+                        </option>
+                    </select>
+                    @error('role')
+                        <span class="admin-field-error">{{ $message }}</span>
+                    @enderror
+                </div>
+            </div>
 
-                @error('email')
-                    <div class="error">{{ $message }}</div>
-                @enderror
+            <div class="admin-form-footer">
+                <button type="submit" class="admin-btn admin-btn-primary">
+                    Simpan Pengguna
+                </button>
 
-                <label for="password">Password</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    minlength="8"
-                    required
-                >
-
-                @error('password')
-                    <div class="error">{{ $message }}</div>
-                @enderror
-
-                <label for="password_confirmation">Konfirmasi Password</label>
-                <input
-                    type="password"
-                    id="password_confirmation"
-                    name="password_confirmation"
-                    minlength="8"
-                    required
-                >
-
-                <label for="role">Role</label>
-                <select id="role" name="role" required>
-                    <option value="">-- Pilih Role --</option>
-                    <option value="admin" @selected(old('role') === 'admin')>
-                        Admin
-                    </option>
-                    <option value="tutor" @selected(old('role') === 'tutor')>
-                        Tutor
-                    </option>
-                    <option value="peserta_didik" @selected(old('role') === 'peserta_didik')>
-                        Peserta Didik
-                    </option>
-                </select>
-
-                @error('role')
-                    <div class="error">{{ $message }}</div>
-                @enderror
-
-                <button type="submit">Simpan Pengguna</button>
-
-                <a href="{{ route('admin.users.index') }}" class="back">
+                <a href="{{ route('admin.users.index') }}" class="admin-btn admin-btn-secondary">
                     Kembali
                 </a>
-            </form>
-        </div>
-    </main>
-</body>
-</html>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection

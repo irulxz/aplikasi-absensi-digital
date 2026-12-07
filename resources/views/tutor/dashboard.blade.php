@@ -2,6 +2,7 @@
 
 @section('title', 'Dashboard Tutor')
 @section('page-title', 'Dashboard Tutor')
+@section('page-subtitle', 'Ringkasan jadwal mengajar, input absensi, dan rekap kehadiran peserta didik.')
 
 @section('content')
 
@@ -12,7 +13,8 @@
         padding: 30px;
         margin-bottom: 28px;
         border-radius: 16px;
-        background: linear-gradient(120deg, #1e3a8a, #2563eb);
+        background: linear-gradient(125deg, #1e1b4b 0%, #312e81 48%, #4f46e5 100%);
+        box-shadow: 0 8px 24px rgba(49, 46, 129, .18);
         color: #fff;
     }
 

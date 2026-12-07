@@ -1,6 +1,8 @@
 @extends('layouts.dashboard')
 
 @section('title', 'Manajemen Absensi')
+@section('page-title', 'Manajemen Absensi')
+@section('page-subtitle', 'Pantau dan telusuri catatan kehadiran seluruh peserta didik.')
 
 @section('content')
 <style>
@@ -415,14 +417,6 @@
 
 <div class="absensi-page">
 
-    <div class="page-heading">
-        <div>
-            <div class="eyebrow">Admin / Manajemen Absensi</div>
-            <h1>Manajemen Absensi</h1>
-            <p>Pantau dan telusuri catatan kehadiran seluruh peserta didik.</p>
-        </div>
-    </div>
-
     {{-- Ringkasan --}}
     <div class="summary-grid">
         <div class="summary-card">
@@ -578,10 +572,11 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7">
-                                <div class="empty-state">
-                                    <strong>Data absensi tidak ditemukan</strong>
-                                    Coba ubah kata kunci atau filter pencarian.
+                            <td colspan="7" style="padding: 0;">
+                                <div class="search-empty-state">
+                                    <div class="search-empty-icon">🔍</div>
+                                    <strong>Data Tidak Ditemukan</strong>
+                                    <p>Coba gunakan kata kunci lain untuk pencarian Anda.</p>
                                 </div>
                             </td>
                         </tr>

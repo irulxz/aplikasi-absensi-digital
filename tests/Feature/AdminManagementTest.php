@@ -161,6 +161,7 @@ class AdminManagementTest extends TestCase
             ->post(route('admin.kelas.store'), [
                 'mata_pelajaran_id' => $mapel->id,
                 'tutor_id' => $tutor->id,
+                'program_paket' => 'C',
                 'hari' => 'Senin',
                 'jam_mulai' => '10:00',
                 'jam_selesai' => '09:00',
@@ -173,6 +174,7 @@ class AdminManagementTest extends TestCase
             ->post(route('admin.kelas.store'), [
                 'mata_pelajaran_id' => $mapel->id,
                 'tutor_id' => $tutor->id,
+                'program_paket' => 'C',
                 'hari' => 'Senin',
                 'jam_mulai' => '08:00',
                 'jam_selesai' => '10:00',
@@ -189,6 +191,7 @@ class AdminManagementTest extends TestCase
             ->put(route('admin.kelas.update', $jadwal), [
                 'mata_pelajaran_id' => $mapel->id,
                 'tutor_id' => $tutor->id,
+                'program_paket' => 'C',
                 'hari' => 'Selasa',
                 'jam_mulai' => '09:00',
                 'jam_selesai' => '11:00',
